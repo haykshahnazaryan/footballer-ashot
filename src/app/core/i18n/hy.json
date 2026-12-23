@@ -412,7 +412,7 @@
   "parents.avatarText": "Ներմուծեք հերոսի ֆայլը (.heropack.json)։ Այն պահվում է միայն այս դիտարկիչում և ոչ մի տեղ չի ուղարկվում։",
   "parents.avatar.drawn": "Հիմա խաղում է նկարված հերոսը։",
   "parents.avatar.imported": "Հիմա խաղում է ներմուծված հերոսը։",
-  "parents.avatar.bundled": "Հիմա խաղում է այս տարբերակում ներառված հերոսը։",
+  "parents.avatar.bundled": "Հիմա խաղում է խաղի հիմնական հերոսը։",
   "parents.avatarImport": "Ներմուծել հերոսին",
   "parents.avatarRemove": "Հեռացնել",
   "parents.avatarBad": "Ֆայլը հերոսի փաթեթ չէ։",

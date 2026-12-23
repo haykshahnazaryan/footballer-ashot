@@ -1,5 +1,4 @@
 import { Injectable, signal } from '@angular/core';
-import { environment } from '../../../environments/environment';
 import { parseHeroPack, type HeroPack } from '../../../game/art/hero-pack';
 
 const DB = 'footballer-ashot';
@@ -7,14 +6,16 @@ const STORE = 'hero';
 const KEY = 'pack';
 
 /**
- * Finds the personalised hero. An imported pack (kept in this browser only) wins over one bundled
- * into a private build. Without either, the game draws its own Ashot, number 20.
+ * Finds the personalised hero. A pack imported by a parent (kept in this browser only) wins over the
+ * published one. If neither can be loaded, the game draws its own Ashot, number 20.
  */
 @Injectable({ providedIn: 'root' })
 export class HeroAssetService {
   readonly pack = signal<HeroPack | null>(null);
   readonly source = signal<'drawn' | 'bundled' | 'imported'>('drawn');
-  readonly ready: Promise<void> = this.load();
+  /** False until it is known which hero to show, so the menu does not swap pictures. */
+  readonly settled = signal(false);
+  readonly ready: Promise<void> = this.load().finally(() => this.settled.set(true));
 
   async import(file: Blob): Promise<boolean> {
     if (file.size > 12_000_000) return false;
@@ -52,7 +53,6 @@ export class HeroAssetService {
   }
 
   private async loadBundled(): Promise<void> {
-    if (!environment.bundledHero) return;
     try {
       const r = await fetch('assets/hero/ashot.heropack.json');
       const pack = r.ok ? await parseHeroPack(await r.json()) : null;

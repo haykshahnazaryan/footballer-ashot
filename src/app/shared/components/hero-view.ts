@@ -15,7 +15,7 @@ import { LocalizationService } from '../../core/services/localization.service';
   template: `
     @if (picture(); as src) {
       <img [src]="src" [alt]="name()" draggable="false" />
-    } @else {
+    } @else if (assets.settled()) {
       <canvas #c role="img" [attr.aria-label]="name()"></canvas>
     }
   `,
@@ -31,7 +31,7 @@ export class HeroView {
   readonly pose = input<AnimName>('idle');
 
   private readonly state = inject(GameStateService);
-  private readonly assets = inject(HeroAssetService);
+  protected readonly assets = inject(HeroAssetService);
   private readonly l10n = inject(LocalizationService);
   private readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('c');
 

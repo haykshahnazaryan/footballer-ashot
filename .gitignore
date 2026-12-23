@@ -43,9 +43,8 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
-# Personalised hero: never publish
+# The original concept sheet carries the child's full name: never publish
 /private/
-*.heropack.json
 
 # Tests
 /test-results/

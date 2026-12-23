@@ -32,7 +32,6 @@ Open <http://localhost:4200>.
 | `npm test` | Unit tests (Vitest) |
 | `npm run build:pages` | Production build with relative paths, in `dist/footballer-ashot/browser` |
 | `npm run e2e` | Plays the production build in a real browser (Playwright). Run `build:pages` first. `PW_CHANNEL=chrome` uses the installed Chrome. |
-| `npm run build:private` | Build that contains the personalised hero, in `dist/private/browser`. **Do not publish it.** |
 | `npm run hero` | Makes the personalised hero pack from the concept sheet (macOS) |
 
 ## Controls
@@ -50,7 +49,7 @@ Penalties: point at the goal, hold for power, let go.
 
 ## The hero and privacy
 
-The public version draws its own Ashot in code. The personalised hero is a picture of a real child, so it is **not in this repository**. A parent can import it on each device under *Ծնողների բաժին → Անհատական հերոս*. It then stays in that browser only. [docs/HERO_ASSETS.md](docs/HERO_ASSETS.md) explains the format and how to replace it.
+Ashot is a cartoon based on a real child, published here by his parent's decision. The original concept sheet and his full name are **not in this repository**. Please do not reuse the pictures in `public/assets/hero`. Another hero can be imported on a device under *Ծնողների բաժին → Անհատական հերոս*; it then stays in that browser only. If no picture loads, the game draws a hero in code. [docs/HERO_ASSETS.md](docs/HERO_ASSETS.md) explains the format and how to replace or remove it.
 
 The game sends no data anywhere. Progress lives in the browser's LocalStorage. It is **not** synchronised between devices; use export and import to move it.
 
@@ -64,7 +63,7 @@ The game sends no data anywhere. Progress lives in the browser's LocalStorage. I
 | 404 after reloading an inner page | Addresses must contain `#/`, for example `…/footballer-ashot/#/map`. |
 | *deploy* fails with "Pages not enabled" | Choose *GitHub Actions* as the Pages source, then run the workflow again. |
 | The old version is still shown | Pages caches for up to ten minutes. Reload without cache. |
-| "A personalised hero pack was committed" | Remove the file from the commit. The check protects the child's picture. |
+| "The original concept sheet was committed" | Remove the file from the commit. The sheet carries the child's full name. |
 
 ## How it is built
 
@@ -88,4 +87,4 @@ e2e, tools, docs
 
 ## Licences
 
-Noto Sans Armenian: SIL Open Font License. Phaser and Angular: MIT. All drawings, music and sounds are made by the code in this repository. The teams are fictional.
+Noto Sans Armenian: SIL Open Font License. Phaser and Angular: MIT. Music, sounds and all other drawings are made by the code in this repository. The hero pictures are not free to reuse. The teams are fictional.

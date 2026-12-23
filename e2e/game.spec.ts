@@ -197,17 +197,28 @@ test('accepts a hero file from a parent, keeps it in this browser and refuses an
   await expect(page.getByTestId('hero-note')).toHaveText('Հերոսը պատրաստ է։');
   await page.goto('./');
   await page.reload();
-  await expect(page.locator('app-hero-view img')).toBeVisible();
+  // The imported PNG replaces the published WebP, also after a reload.
+  await expect(page.locator('app-hero-view img')).toHaveAttribute('src', /^data:image\/png/);
 });
 
-test('sends nothing to other servers and publishes no personal pictures', async ({ page }) => {
+test('shows the personalised hero and falls back to the drawn one', async ({ page, context }) => {
+  await page.goto('./');
+  await expect(page.locator('app-hero-view img')).toHaveAttribute('src', /^data:image\/webp/);
+  const other = await context.newPage();
+  await other.route('**/ashot.heropack.json', (r) => r.abort());
+  await other.goto('./');
+  await expect(other.locator('app-hero-view canvas')).toBeVisible();
+  await expect(other.locator('app-hero-view img')).toHaveCount(0);
+});
+
+test('sends nothing to other servers and never publishes the original sheet', async ({ page }) => {
   const foreign: string[] = [];
   page.on('request', (r) => !/^(http:\/\/127\.0\.0\.1:|data:|blob:)/.test(r.url()) && foreign.push(r.url()));
   await page.goto('./');
   await page.goto('./#/play/mode/logic-dribble');
   await expect(page.getByTestId('question')).toBeVisible();
   expect(foreign).toEqual([]);
-  expect((await page.request.get('assets/hero/ashot.heropack.json')).status()).toBe(404);
+  expect((await page.request.get('private/hero-sheet.webp')).status()).toBe(404);
 });
 
 test('stops at the daily limit set by a parent', async ({ page }) => {

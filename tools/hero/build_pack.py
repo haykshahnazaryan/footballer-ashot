@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Builds a hero pack (private/ashot.heropack.json) from the hero concept sheet.
+"""Builds the hero pack (public/assets/hero/ashot.heropack.json) from the hero concept sheet.
 
 Usage:  python3 tools/hero/build_pack.py private/hero-sheet.webp
 Needs:  macOS 14+ (on-device Vision matting via matte.swift), Pillow, numpy.
 
-Nothing is uploaded anywhere. The output holds a recognisable likeness of a child, so it
-belongs in the git-ignored private/ folder. See docs/HERO_ASSETS.md for the pack format.
+Nothing is uploaded by this script, but its output is part of the public site. The sheet itself
+stays in the git-ignored private/ folder. See docs/HERO_ASSETS.md for the pack format.
 """
 import base64, glob, io, json, os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -145,7 +145,7 @@ def main(sheet_path: str) -> None:
         'atlas': data_url(atlas, 90), 'frames': index, 'heads': heads,
         'portrait': data_url(portrait, 90), 'kits': kits,
     }
-    out = os.path.join(ROOT, 'private', 'ashot.heropack.json')
+    out = os.path.join(ROOT, 'public', 'assets', 'hero', 'ashot.heropack.json')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w') as f:
         json.dump(pack, f)

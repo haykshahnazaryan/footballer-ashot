@@ -56,26 +56,6 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
-            },
-            "private": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.private.ts"
-                }
-              ],
-              "assets": [
-                {
-                  "glob": "**/*",
-                  "input": "public"
-                },
-                {
-                  "glob": "ashot.heropack.json",
-                  "input": "private",
-                  "output": "assets/hero"
-                }
-              ],
-              "outputPath": "dist/private"
             }
           },
           "defaultConfiguration": "production"
@@ -88,9 +68,6 @@
             },
             "development": {
               "buildTarget": "footballer-ashot:build:development"
-            },
-            "private": {
-              "buildTarget": "footballer-ashot:build:development,private"
             }
           },
           "defaultConfiguration": "development"

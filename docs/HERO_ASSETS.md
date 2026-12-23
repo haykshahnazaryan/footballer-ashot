@@ -3,10 +3,12 @@
 ## Three sources, in this order
 
 1. **Imported** by a parent in *Ծնողների բաժին → Անհատական հերոս*. Kept in IndexedDB of that browser.
-2. **Bundled** in a private build (`npm run build:private`, `npm run start:private`) from `private/ashot.heropack.json`.
-3. **Drawn** by `src/game/art/rig.ts`. This is what the public site shows, so the game always works.
+2. **Published** with the game: `public/assets/hero/ashot.heropack.json`.
+3. **Drawn** by `src/game/art/rig.ts`, when no pack can be loaded.
 
-`private/` and `*.heropack.json` are ignored by git, and the deploy workflow stops if one is committed. A cartoon can still identify a child, so publishing it should be a decision and not an accident.
+The pack was published by the parent's decision. It contains the cartoon pictures only. The original concept sheet stays in `private/`, which git ignores, because its logo shows the child's full name; the deploy workflow stops if it is committed.
+
+To take the avatar off the site, delete `public/assets/hero/ashot.heropack.json` and push. The drawn hero takes over. Copies in the git history and in other people's caches are not removed by that.
 
 ## Making the pack from the concept sheet
 
@@ -17,7 +19,7 @@ python3 -m pip install pillow numpy
 npm run hero
 ```
 
-`tools/hero/build_pack.py` cuts the poses out of `private/hero-sheet.webp` with the on-device Vision framework. Nothing is uploaded. It aligns the frames and writes `private/ashot.heropack.json`.
+`tools/hero/build_pack.py` cuts the poses out of `private/hero-sheet.webp` with the on-device Vision framework. Nothing is uploaded. It aligns the frames and writes `public/assets/hero/ashot.heropack.json`.
 
 ## Format
 

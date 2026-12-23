@@ -4,10 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "start:private": "ng serve --configuration private",
     "build": "ng build",
     "build:pages": "ng build --base-href ./",
-    "build:private": "ng build --configuration production,private --base-href ./",
     "test": "ng test --watch=false",
     "e2e": "playwright test",
     "hero": "python3 tools/hero/build_pack.py private/hero-sheet.webp"
