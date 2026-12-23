@@ -7,11 +7,12 @@ const channel = process.env['PW_CHANNEL'];
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
-  workers: process.env['CI'] ? 2 : 4,
-  timeout: 60_000,
+  // Runners without a graphics card draw with the processor: one browser at a time, and more patience.
+  workers: process.env['CI'] ? 1 : 4,
+  timeout: process.env['CI'] ? 150_000 : 60_000,
   retries: process.env['CI'] ? 1 : 0,
   reporter: [['list']],
-  use: { baseURL: `http://127.0.0.1:${port}/footballer-ashot/`, channel, trace: 'retain-on-failure', locale: 'hy-AM' },
+  use: { baseURL: `http://127.0.0.1:${port}/footballer-ashot/`, channel, trace: 'on-first-retry', locale: 'hy-AM' },
   webServer: { command: `node tools/serve.mjs dist/footballer-ashot/browser ${port}`, port, reuseExistingServer: !process.env['CI'] },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1280, height: 720 } }, testIgnore: /mobile/ },

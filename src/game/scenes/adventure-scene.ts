@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import type { TranslationKey } from '../../app/core/i18n/translate';
 import type { ChoiceQuestion } from '../../app/core/models/question';
 import { seeded } from '../art/scenery';
-import { makeCity } from '../art/textures';
+import { makeCity, makeSoil, PX, SOIL } from '../art/textures';
 import { Character } from '../entities/character';
 import { landOn, stepJump, type Platform } from '../systems/platformer';
 import { StageScene } from './stage-scene';
@@ -60,6 +60,7 @@ export class AdventureScene extends StageScene {
     this.worldW = START + rounds * STEP + 520;
 
     makeCity(this, city);
+    makeSoil(this);
     this.backdrop = this.add.image(0, 0, `city-${city}`).setOrigin(0).setDepth(-1000);
     this.drawGround();
     this.makeHero();
@@ -90,14 +91,11 @@ export class AdventureScene extends StageScene {
     this.backdrop.setDisplaySize(w, 720 * s).setPosition(v.x - p * (w - v.w), GROUND + 60 - 600 * s);
   }
 
+  /** One painted tile, repeated by the graphics card. */
   private drawGround(): void {
-    const g = this.add.graphics().setDepth(-900);
-    g.fillStyle(0x8a5a34).fillRect(-1200, GROUND + 26, this.worldW + 2400, 1400);
-    g.fillStyle(0x6f4526);
-    for (let x = -1200; x < this.worldW + 1200; x += 74) g.fillRoundedRect(x + ((x * 7) % 31), GROUND + 58 + ((x * 13) % 60), 34, 12, 6);
-    g.fillStyle(0x3fa845).fillRect(-1200, GROUND - 26, this.worldW + 2400, 58);
-    g.fillStyle(0x57c65a).fillRect(-1200, GROUND - 26, this.worldW + 2400, 13);
-    g.fillStyle(0xffffff, 0.75).fillRect(-1200, GROUND + 8, this.worldW + 2400, 5);
+    const w = this.worldW + 2400;
+    this.add.rectangle(-1200, GROUND + 26 + SOIL.h - 2, w, 1400, 0x8a5a34).setOrigin(0).setDepth(-901);
+    this.add.tileSprite(-1200, GROUND - 26, w, SOIL.h + 52, 'soil').setOrigin(0).setDepth(-900).setTileScale(1 / PX);
   }
 
   private platform(x: number, y: number, w: number): void {

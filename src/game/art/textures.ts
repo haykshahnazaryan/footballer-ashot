@@ -213,3 +213,25 @@ export function makeStadium(scene: Phaser.Scene, id: StadiumId): void {
 export function makeCity(scene: Phaser.Scene, id: CityId): void {
   canvas(scene, `city-${id}`, 1500, 720, (c, w, h) => paintCity(c, id, w, h), 1.25);
 }
+
+export const SOIL = { w: 592, h: 140 } as const;
+
+/** Grass edge with the white line and pebbles below, repeating every 592 units. */
+export function makeSoil(scene: Phaser.Scene): void {
+  canvas(scene, 'soil', SOIL.w, SOIL.h + 52, (c, w, h) => {
+    c.fillStyle = '#8a5a34';
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = '#6f4526';
+    for (let i = 0; i < 8; i++) {
+      c.beginPath();
+      c.roundRect(i * 74 + ((i * 17) % 31), 84 + ((i * 37) % 60), 34, 12, 6);
+      c.fill();
+    }
+    c.fillStyle = '#3fa845';
+    c.fillRect(0, 0, w, 58);
+    c.fillStyle = '#57c65a';
+    c.fillRect(0, 0, w, 13);
+    c.fillStyle = 'rgba(255,255,255,.75)';
+    c.fillRect(0, 34, w, 5);
+  });
+}

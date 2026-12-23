@@ -63,7 +63,7 @@ test('explains a wrong answer, offers a second try and takes nothing away', asyn
 test('pauses and resumes with the keyboard', async ({ page }) => {
   await page.goto('./#/play/match/1');
   await expect(page.getByTestId('clock')).toBeVisible();
-  await expect(page.getByTestId('clock')).not.toHaveText('1:00', { timeout: 15_000 });
+  await expect(page.getByTestId('clock')).not.toHaveText('1:00', { timeout: 45_000 });
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('pause-menu')).toBeVisible();
   const time = await page.getByTestId('clock').textContent();
@@ -71,7 +71,7 @@ test('pauses and resumes with the keyboard', async ({ page }) => {
   await expect(page.getByTestId('clock')).toHaveText(time!);
   await page.getByTestId('resume').click();
   await expect(page.getByTestId('pause-menu')).toBeHidden();
-  await expect(page.getByTestId('clock')).not.toHaveText(time!);
+  await expect(page.getByTestId('clock')).not.toHaveText(time!, { timeout: 45_000 });
 });
 
 test('solves every kind of task on the coach board', async ({ page }) => {
