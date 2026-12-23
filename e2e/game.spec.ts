@@ -19,6 +19,8 @@ test('starts a new game from the menu', async ({ page }) => {
 });
 
 test('completes a penalty challenge, earns rewards, saves, reloads and continues', async ({ page }) => {
+  // Five full rounds in real time; machines without a graphics card need about three times as long.
+  test.setTimeout(180_000);
   const errors = watchErrors(page);
   await page.goto('./#/play/mode/math-penalty');
   await playPenalties(page);

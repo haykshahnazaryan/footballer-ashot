@@ -30,11 +30,20 @@ export async function shootAt(page: Page, index: number, options: number): Promi
   await page.mouse.up();
 }
 
-export async function currentQuestion(page: Page, bank: Map<string, number>): Promise<{ answer: number; options: number }> {
-  const q = page.getByTestId('question');
-  await expect(q).toBeVisible();
-  const text = (await q.locator('.text').textContent())!.trim();
-  return { answer: Number(await q.getAttribute('data-answer')), options: bank.get(text) ?? 4 };
+export interface Shown { answer: number; options: number }
+
+/** Reads the question in one step, because it can disappear at any moment. Null when there is none. */
+export async function readQuestion(page: Page, bank: Map<string, number>): Promise<Shown | null> {
+  const q = await page.evaluate(() => {
+    const e = document.querySelector('[data-testid=question]');
+    return e ? { text: e.querySelector('.text')!.textContent!.trim(), answer: Number(e.getAttribute('data-answer')) } : null;
+  });
+  return q && { answer: q.answer, options: bank.get(q.text) ?? 4 };
+}
+
+export async function currentQuestion(page: Page, bank: Map<string, number>): Promise<Shown> {
+  await expect(page.getByTestId('question')).toBeVisible({ timeout: 15_000 });
+  return (await readQuestion(page, bank))!;
 }
 
 /** Question text → number of options, read from the published files. */
@@ -48,14 +57,10 @@ export const save = (page: Page): Promise<Record<string, any>> => page.evaluate(
 /** Plays a penalty session to the end, always aiming at the right answer. */
 export async function playPenalties(page: Page, category = 'mathematics'): Promise<void> {
   const bank = await loadBank(page, category);
-  for (let i = 0; i < 40; i++) {
-    if (await page.getByTestId('results').isVisible()) return;
-    if (await page.getByTestId('explanation-close').isVisible()) await page.getByTestId('explanation-close').click();
-    if (await page.getByTestId('question').isVisible()) {
-      const q = await currentQuestion(page, bank);
-      await shootAt(page, q.answer, q.options);
-    }
-    await page.waitForTimeout(700);
+  const results = page.getByTestId('results');
+  while (!(await results.isVisible())) {
+    const q = await readQuestion(page, bank);
+    if (q) await shootAt(page, q.answer, q.options);
+    await page.waitForTimeout(500);
   }
-  await expect(page.getByTestId('results')).toBeVisible();
 }
