@@ -1,0 +1,101 @@
+@let s = state.data();
+@if (!open()) {
+  <form class="gate" (submit)="enter($event, answer.value)">
+    <h1>{{ 'parents.gate' | t }}</h1>
+    <label for="gate">{{ 'parents.gateText' | t: { a: sum.a, b: sum.b } }}</label>
+    <input #answer id="gate" data-testid="gate" inputmode="numeric" autocomplete="off" [attr.data-a]="sum.a" [attr.data-b]="sum.b" />
+    @if (gateWrong()) { <p class="bad" role="alert">{{ 'parents.gateWrong' | t }}</p> }
+    <div class="line"><button type="submit" class="act" data-testid="gate-enter">{{ 'parents.enter' | t }}</button><a class="act plain" routerLink="/">{{ 'common.menu' | t }}</a></div>
+  </form>
+} @else {
+  <header><h1>{{ 'parents.title' | t }}</h1><a class="act plain" routerLink="/">{{ 'common.menu' | t }}</a></header>
+  <main data-testid="dashboard">
+    <dl class="tiles" [attr.aria-label]="'parents.overview' | t">
+      <div><dt>{{ 'parents.playTime' | t }}</dt><dd>{{ playTime() }}</dd><p>{{ 'parents.today' | t: { t: today() } }}</p></div>
+      <div><dt>{{ 'parents.missions' | t }}</dt><dd data-testid="kpi-missions">{{ state.missionsDone() }} / {{ totalMissions }}</dd><p>{{ s.stars }} ★</p></div>
+      <div><dt>{{ 'parents.answered' | t }}</dt><dd data-testid="kpi-answered">{{ s.counters.answered }}</dd></div>
+      <div><dt>{{ 'parents.accuracy' | t }}</dt><dd>{{ accuracy() === null ? '—' : accuracy() + '%' }}</dd></div>
+      <div><dt>{{ 'parents.career' | t }}</dt><dd class="small">{{ title() | t }}</dd><p>{{ s.xp }} {{ 'common.xp' | t }}</p></div>
+    </dl>
+
+    <section class="wide">
+      <h2>{{ 'parents.bySubject' | t }}</h2>
+      <table>
+        <thead><tr><th scope="col">{{ 'parents.subject' | t }}</th><th scope="col" class="m"></th><th scope="col" class="n">{{ 'parents.share' | t }}</th><th scope="col" class="n">{{ 'parents.correctOf' | t }}</th><th scope="col" class="lvl">{{ 'parents.learning' | t }}</th></tr></thead>
+        <tbody>
+          @for (r of subjects(); track r.key) {
+            <tr [class.none]="r.share === null">
+              <th scope="row">{{ categoryKey(r.key) | t }}</th>
+              <td class="m"><span class="track" aria-hidden="true"><i [style.width.%]="(r.share ?? 0) * 100"></i></span></td>
+              <td class="n">{{ percent(r.share) }}</td><td class="n">{{ r.correct }} / {{ r.answered }}</td><td class="lvl">{{ r.answered ? (adaptive(r.key) | t) : '—' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>{{ 'parents.byDifficulty' | t }}</h2>
+      <table>
+        <tbody>
+          @for (r of levels(); track r.key) {
+            <tr [class.none]="r.share === null"><th scope="row">{{ difficultyKey(r.key) | t }}</th><td class="m"><span class="track" aria-hidden="true"><i [style.width.%]="(r.share ?? 0) * 100"></i></span></td><td class="n">{{ percent(r.share) }}</td><td class="n">{{ r.correct }} / {{ r.answered }}</td></tr>
+          }
+        </tbody>
+      </table>
+      <h2>{{ 'parents.missed' | t }}</h2>
+      <ul class="missed">
+        @for (m of missed(); track m.id) { <li><b>{{ m.question }}</b><span>{{ m.answer }}</span><small>{{ 'parents.missedTimes' | t: { n: m.times } }}</small></li> }
+        @empty { <li>{{ 'parents.noMissed' | t }}</li> }
+      </ul>
+    </section>
+
+    <section>
+      <h2>{{ 'parents.control' | t }}</h2>
+      <label class="field"><span>{{ 'parents.questionLevel' | t }}</span>
+        <select #d (change)="setDifficulty(d.value)">@for (o of difficulties; track o) { <option [value]="o" [selected]="o === s.settings.difficulty">{{ difficultyKey(o) | t }}</option> }</select></label>
+      <label class="field"><span>{{ 'parents.aiLevel' | t }}</span>
+        <select #a (change)="setRivals(a.value)">@for (o of rivals; track o) { <option [value]="o" [selected]="o === s.settings.aiDifficulty">{{ difficultyKey(o) | t }}</option> }</select></label>
+      <label class="field"><span>{{ 'parents.limit' | t }}</span>
+        <select #l data-testid="limit" (change)="setLimit(l.value)">@for (o of limits; track o) { <option [value]="o" [selected]="o === s.settings.playLimit">{{ o ? ('common.minutes' | t: { n: o }) : ('parents.noLimit' | t) }}</option> }</select></label>
+      <app-volume-controls />
+      <h2>{{ 'parents.profile' | t }}</h2>
+      <form class="names" (submit)="saveProfile($event, first.value, last.value)">
+        <label class="field"><span>{{ 'parents.firstName' | t }}</span><input #first maxlength="24" autocomplete="off" [value]="s.profile.firstName" /></label>
+        <label class="field"><span>{{ 'parents.lastName' | t }}</span><input #last maxlength="32" autocomplete="off" [value]="s.profile.lastName" /></label>
+        <button type="submit" class="act">{{ 'parents.save' | t }}</button>
+        @if (note()?.at === 'profile') { <p role="status">{{ note()!.key | t }}</p> }
+      </form>
+    </section>
+
+    <section>
+      <h2>{{ 'parents.avatar' | t }}</h2>
+      <p>{{ hero.source() === 'drawn' ? ('parents.avatar.drawn' | t) : hero.source() === 'imported' ? ('parents.avatar.imported' | t) : ('parents.avatar.bundled' | t) }}</p>
+      <p>{{ 'parents.avatarText' | t }}</p>
+      <div class="line">
+        <label class="act">{{ 'parents.avatarImport' | t }}<input type="file" class="sr-only" accept=".json,application/json" data-testid="hero-file" (change)="importHero($event)" /></label>
+        @if (hero.source() === 'imported') { <button type="button" class="act plain" (click)="hero.remove()">{{ 'parents.avatarRemove' | t }}</button> }
+      </div>
+      @if (note()?.at === 'hero') { <p role="status" data-testid="hero-note">{{ note()!.key | t }}</p> }
+    </section>
+
+    <section>
+      <h2>{{ 'parents.data' | t }}</h2>
+      <p>{{ 'parents.dataText' | t }}</p>
+      <div class="line">
+        <button type="button" class="act" data-testid="export" (click)="exportSave()">{{ 'parents.export' | t }}</button>
+        <label class="act plain">{{ 'parents.import' | t }}<input type="file" class="sr-only" accept=".json,application/json" data-testid="save-file" (change)="importSave($event)" /></label>
+        <button type="button" class="act danger" data-testid="reset" (click)="asking.set(true)">{{ 'parents.reset' | t }}</button>
+      </div>
+      @if (note()?.at === 'data') { <p role="status" data-testid="data-note">{{ note()!.key | t }}</p> }
+    </section>
+  </main>
+}
+
+@if (asking()) {
+  <app-modal [label]="'parents.resetAsk' | t" [closable]="true" (closed)="asking.set(false)">
+    <h2>{{ 'parents.resetAsk' | t }}</h2>
+    <p class="warn">{{ 'parents.resetText' | t }}</p>
+    <div class="line center"><button type="button" class="act plain" data-testid="reset-cancel" (click)="asking.set(false)">{{ 'common.cancel' | t }}</button><button type="button" class="act danger" data-testid="reset-confirm" (click)="reset()">{{ 'parents.resetYes' | t }}</button></div>
+  </app-modal>
+}

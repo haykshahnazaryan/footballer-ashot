@@ -1,0 +1,23 @@
+.worlds { display: grid; grid-template-columns: repeat(6, minmax(8.6rem, 1fr)); gap: .5rem; max-width: 76rem; margin: 0 auto .9rem; overflow-x: auto; padding: .4rem .3rem .6rem; scrollbar-width: none; }
+.worlds button { display: grid; justify-items: center; align-content: start; gap: .15rem; padding: .5rem .3rem; border: 0; background: none; cursor: pointer; text-align: center; text-shadow: 0 2px 0 var(--navy), 0 0 8px var(--navy); }
+.worlds b { font-size: .88rem; line-height: 1.2; } .worlds small { font-weight: 700; font-size: .8rem; }
+.disc { display: grid; place-items: center; width: 4.4rem; height: 4.4rem; border-radius: 50%; background: var(--c); border: 5px solid #fff; font-size: 1.9rem; box-shadow: 0 6px 0 rgb(6 14 40 / .35); transition: transform .2s; }
+.on .disc { transform: scale(1.12); border-color: var(--gold); } .shut .disc { background: #5b6478; }
+
+section { max-width: 62rem; margin: 0 auto; padding: 1.1rem 1.3rem 1.3rem; border-color: var(--c); text-align: center; }
+h2 { font-size: 1.5rem; line-height: 1.2; } section > p { color: var(--soft); margin-bottom: .9rem; }
+ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: .8rem; }
+.mission { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .1rem .8rem; min-height: 5.2rem; padding: .6rem 1rem; border-radius: 1.1rem; background: linear-gradient(180deg, #4a86f7, #2450c4); box-shadow: 0 5px 0 #14307f; color: #fff; text-decoration: none; text-align: left; transition: transform .09s, filter .15s; }
+a.mission:hover { filter: brightness(1.1); } a.mission:active { transform: translateY(4px); }
+.mission.done { background: linear-gradient(180deg, #2f9c55, #1a6b38); box-shadow: 0 5px 0 #0d4a24; }
+.mission.shut { background: #3a4766; box-shadow: none; color: #d5def3; } .mission small { grid-column: 2; font-size: .82rem; }
+.icon { grid-row: span 2; font-size: 2rem; } .mission b { line-height: 1.25; } .mission.shut b { align-self: center; }
+.stars { font-size: 1.3rem; line-height: 1; } .stars i { font-style: normal; color: rgb(255 255 255 / .28); } .stars .on { color: var(--gold); }
+
+.armenia { position: relative; max-width: 42rem; aspect-ratio: 1.25; margin: 0 auto 1.1rem; }
+.armenia svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 .5rem 0 #7a4a12); } .armenia path { fill: #f0b04a; stroke: #fff3d6; stroke-width: 1; vector-effect: non-scaling-stroke; } .armenia .lake { fill: #3aa0ee; }
+.pin { position: absolute; translate: -50% -50%; display: grid; justify-items: center; color: #fff; text-decoration: none; font-weight: 900; font-size: .92rem; }
+.pin i { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: #d42a2f; border: 3px solid #fff; font-style: normal; font-size: 1.25rem; box-shadow: 0 4px 0 rgb(6 14 40 / .4); transition: transform .15s; }
+a.pin:hover i { transform: scale(1.12); } .pin.done i { background: var(--green); } .pin.shut i { background: #5b6478; }
+.pin span { padding: 0 .5rem; border-radius: 99px; background: rgb(13 31 79 / .9); }
+@media (max-width: 560px) { .armenia { aspect-ratio: 1; } .pin { font-size: .74rem; } .pin i { width: 2.3rem; height: 2.3rem; font-size: 1rem; } section { padding: .9rem .7rem; } }

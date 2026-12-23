@@ -1,0 +1,43 @@
+{
+  "name": "footballer-ashot",
+  "version": "1.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "start:private": "ng serve --configuration private",
+    "build": "ng build",
+    "build:pages": "ng build --base-href ./",
+    "build:private": "ng build --configuration production,private --base-href ./",
+    "test": "ng test --watch=false",
+    "e2e": "playwright test",
+    "hero": "python3 tools/hero/build_pack.py private/hero-sheet.webp"
+  },
+  "private": true,
+  "packageManager": "npm@11.9.0",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@fontsource/noto-sans-armenian": "^5.3.1",
+    "phaser": "^3.90.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@playwright/test": "^1.66.1",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  }
+}

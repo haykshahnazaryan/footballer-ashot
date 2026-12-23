@@ -1,0 +1,37 @@
+<div class="bar"><app-wallet /><span class="rank">{{ title() | t }}</span></div>
+
+<div class="hero" [class.calm]="motion.reduced()">
+  <app-hero-view kind="portrait" />
+  <div class="ball"><canvas #ball width="160" height="160"></canvas></div>
+</div>
+
+<div class="side">
+  <app-logo />
+  <p class="slogan">{{ 'app.slogan' | t }}</p>
+
+  <nav [attr.aria-label]="'common.menu' | t">
+    @if (state.hasProgress()) {
+      <a appTap class="btn big wide" data-testid="continue" [routerLink]="continueLink()">
+        <span>{{ 'menu.continue' | t }}@if (next(); as n) { <small>{{ 'menu.next' | t: { mission: (n.title | t) } }}</small> }</span>
+      </a>
+      <a appTap class="btn blue wide" data-testid="start" [routerLink]="startLink()">🗺️ {{ 'menu.start' | t }}</a>
+    } @else {
+      <a appTap class="btn big wide" data-testid="start" [routerLink]="startLink()">{{ 'menu.start' | t }}</a>
+      <button type="button" class="btn blue wide" data-testid="continue" disabled>{{ 'menu.continue' | t }}</button>
+    }
+    <a appTap class="btn red" routerLink="/play/quick/any" data-testid="quick"><i>⚡</i><span>{{ 'menu.quick' | t }}</span></a>
+    <a appTap class="btn blue" routerLink="/training" data-testid="nav-training"><i>🥅</i><span>{{ 'menu.training' | t }}</span></a>
+    <a appTap class="btn blue" routerLink="/tournaments"><i>🏆</i><span>{{ 'menu.tournaments' | t }}</span></a>
+    <a appTap class="btn blue" routerLink="/career"><i>📈</i><span>{{ 'menu.career' | t }}</span></a>
+    <a appTap class="btn blue" routerLink="/hero" data-testid="nav-hero"><i>👕</i><span>{{ 'menu.hero' | t }}</span></a>
+    <a appTap class="btn blue" routerLink="/achievements"><i>🏅</i><span>{{ 'menu.achievements' | t }}</span></a>
+    <a appTap class="btn blue" routerLink="/settings"><i>⚙️</i><span>{{ 'menu.settings' | t }}</span></a>
+    <a appTap class="btn blue" routerLink="/parents" data-testid="nav-parents"><i>🔒</i><span>{{ 'menu.parents' | t }}</span></a>
+  </nav>
+
+  <p class="shelf" [attr.aria-label]="'common.trophies' | t">
+    @for (c of cups(); track c.id) { <span [class.won]="c.won" [title]="c.title | t">{{ c.trophy }}</span> }
+  </p>
+  @if (state.recovered) { <p class="note" role="alert">{{ 'app.recovered' | t }}</p> }
+  @if (!state.storageOk()) { <p class="note" role="alert">{{ 'app.storageOff' | t }}</p> }
+</div>

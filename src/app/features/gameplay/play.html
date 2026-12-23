@@ -1,0 +1,80 @@
+<div #stage class="stage" data-testid="stage"></div>
+
+@if (session(); as s) {
+  @if (s.config.mode === 'coach' && !summary()) {
+    <app-coach-game [session]="s" (finished)="finish($event)" />
+  }
+}
+
+@if (phase() === 'playing' || phase() === 'paused') {
+  <app-hud
+    [state]="hud()" [question]="question()" [us]="state.data().profile.firstName" [coins]="state.data().coins" [touch]="touch()"
+    [canRead]="voice.available() && state.settings().voice"
+    (move)="move($event)" (button)="button($event)" (pause)="pause()" (read)="read()" />
+}
+
+@if (toast(); as t) {
+  @if (phase() === 'playing' && !explanation() && !halftime()) {
+    <p class="toast" [class]="t.tone" [class.pads]="touch() && hud().controls.joystick" role="status">{{ t.text }}</p>
+  }
+}
+
+@if (phase() === 'loading') {
+  <div class="cover" role="status">
+    <i class="spinner" aria-hidden="true"></i>
+    <p>{{ 'app.loading' | t }}</p>
+    <h1>{{ config()?.title }}</h1>
+  </div>
+}
+
+@if (phase() === 'failed') {
+  <div class="cover">
+    <p>{{ 'app.loadFailed' | t }}</p>
+    <button appTap type="button" class="btn" (click)="start()">{{ 'common.retry' | t }}</button>
+    <a appTap class="btn blue" routerLink="/">{{ 'common.menu' | t }}</a>
+  </div>
+}
+
+@if (phase() === 'enough') {
+  <div class="cover" data-testid="enough">
+    <h1>{{ 'play.enough' | t }}</h1>
+    <p>{{ 'play.enoughText' | t }}</p>
+    <a appTap class="btn" routerLink="/">{{ 'common.menu' | t }}</a>
+  </div>
+}
+
+@if (phase() === 'paused') {
+  <app-modal [label]="'play.pause' | t" [closable]="true" (closed)="resume()">
+    <div class="menu" data-testid="pause-menu">
+      <h2>{{ 'play.pause' | t }}</h2>
+      <button appTap type="button" class="btn big" data-testid="resume" (click)="resume()">{{ 'play.resume' | t }}</button>
+      <button appTap type="button" class="btn blue" (click)="start()">{{ 'play.restart' | t }}</button>
+      <a appTap class="btn red" routerLink="/" data-testid="exit">{{ 'play.exit' | t }}</a>
+      <app-volume-controls />
+    </div>
+  </app-modal>
+}
+
+@if (explanation(); as e) {
+  <app-modal [label]="e.title" [closable]="true" (closed)="closeExplanation()">
+    <div class="menu" data-testid="explanation">
+      <h2>{{ e.title }}</h2>
+      <p class="why">{{ e.text }}</p>
+      <button appTap type="button" class="btn big" data-testid="explanation-close" (click)="closeExplanation()">{{ 'common.continue' | t }}</button>
+    </div>
+  </app-modal>
+}
+
+@if (halftime(); as q) {
+  <app-modal [label]="'play.halftime' | t">
+    <div class="menu" data-testid="halftime">
+      <h2>{{ 'play.halftime' | t }}</h2>
+      <p>{{ 'play.halftimeText' | t }}</p>
+      <app-question-board [question]="q" (tried)="onHalftimeTried(q, $event)" (answered)="closeHalftime($event)" />
+    </div>
+  </app-modal>
+}
+
+@if (phase() === 'done' && summary(); as s) {
+  <app-results [summary]="s" [earned]="earned()" [note]="note()" [nextLink]="next()" (replay)="start()" (next)="go($event)" />
+}

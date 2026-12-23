@@ -1,0 +1,54 @@
+<app-page [heading]="l10n.t('map.title')">
+  <div class="worlds" role="tablist">
+    @for (w of worlds(); track w.id) {
+      <button appTap type="button" role="tab" [attr.aria-selected]="w.id === selected()" [class.on]="w.id === selected()" [class.shut]="!w.open" [style.--c]="w.color" (click)="selected.set(w.id)">
+        <span class="disc">{{ w.open ? w.icon : '🔒' }}</span>
+        <b>{{ w.title | t }}</b>
+        <small>{{ 'map.progress' | t: { done: w.done, all: w.missions.length } }}</small>
+      </button>
+    }
+  </div>
+
+  @let w = world();
+  <section class="panel" [style.--c]="w.color" role="tabpanel">
+    <h2>{{ w.title | t }}</h2>
+    <p>{{ (w.open ? w.text : 'map.locked') | t }}</p>
+
+    @if (w.id === 'armenia') {
+      <div class="armenia">
+        <svg viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">
+          <path d="M4 26 L12 13 L27 9 L41 9 L55 14 L62 24 L72 33 L70 45 L79 52 L80 63 L92 72 L96 84 L90 98 L80 97 L76 88 L64 80 L56 71 L44 68 L34 63 L22 53 L20 42 L8 40Z" />
+          <path class="lake" d="M54 32 Q59 34 60 41 Q66 48 63 52 Q57 50 56 43 Q52 38 54 32Z" />
+        </svg>
+        @for (m of w.items; track m.id) {
+          @if (m.city; as c) {
+            @if (m.open) {
+              <a appTap class="pin" [style.left.%]="places[c][0]" [style.top.%]="places[c][1]" [class.done]="m.stars" [routerLink]="['/play', 'mission', m.id]" [attr.data-testid]="'mission-' + m.id">
+                <i>{{ m.stars ? '✓' : '⚽' }}</i><span>{{ m.title | t }}</span>
+              </a>
+            } @else {
+              <span class="pin shut" [style.left.%]="places[c][0]" [style.top.%]="places[c][1]"><i>🔒</i><span>{{ m.title | t }}</span></span>
+            }
+          }
+        }
+      </div>
+    }
+
+    <ol>
+      @for (m of w.items; track m.id) {
+        @if (!m.city) {
+          <li>
+            @if (m.open) {
+              <a appTap class="mission" [class.done]="m.stars" [routerLink]="['/play', 'mission', m.id]" [attr.data-testid]="'mission-' + m.id">
+                <span class="icon">{{ m.icon }}</span><b>{{ m.title | t }}</b>
+                <span class="stars" [attr.aria-label]="m.stars + ' / 3'">@for (i of [1, 2, 3]; track i) { <i [class.on]="i <= m.stars">★</i> }</span>
+              </a>
+            } @else {
+              <span class="mission shut"><span class="icon">🔒</span><b>{{ m.title | t }}</b>@if (m.needLevel) { <small>{{ 'map.level' | t: { n: m.needLevel } }}</small> }</span>
+            }
+          </li>
+        }
+      }
+    </ol>
+  </section>
+</app-page>
